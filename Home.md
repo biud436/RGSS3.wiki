@@ -15,6 +15,7 @@
 메일 내용에 보내주실 문제점, 그리고 사용 중인 RPG Maker 버전을 기입해주시기 바랍니다. 
 
 mail - biud436@gmail.com
+
 twitter - biud436
 
 메일의 경우, 빠른 시일 내에 답변이 가능하며 
