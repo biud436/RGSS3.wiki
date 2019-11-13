@@ -19,31 +19,31 @@
 예를 들면, 인자 값에 'A'를 넘기면 해당 가상 키코드 값 65를 체크합니다.
 
 ```ruby
-p"]" if Input.press?("]")
-p"[" if Input.press?("[")
-p";" if Input.press?(";")
-p'"' if Input.press?('"')
-p">" if Input.press?(">")
-p"<" if Input.press?("<")
-p"?" if Input.press?("?")
-p"\\" if Input.press?("\\")
-p"-" if Input.press?("-")
-p"+" if Input.press?("+")
-p"~" if Input.press?("~")
+p "]" if Input.press?("]")
+p "[" if Input.press?("[")
+p ";" if Input.press?(";")
+p '"' if Input.press?('"')
+p ">" if Input.press?(">")
+p "<" if Input.press?("<")
+p "?" if Input.press?("?")
+p "\\" if Input.press?("\\")
+p "-" if Input.press?("-")
+p "+" if Input.press?("+")
+p "~" if Input.press?("~")
 ```
 
 가상 키 코드 값을 숫자 값으로 직접 입력하는 방법도 있습니다.
 키 코드 221 은 자판 ']' 와 같습니다.
 
 ```ruby
-p"]" if Input.trigger?(221)
+p "]" if Input.trigger?(221)
 ```
 
 심볼을 사용할 경우, 다음 코드처럼 사용하면 됩니다. 
 보시는 것처럼, 심볼이라는 건 콜론(:) 문자로 시작합니다.
 
 ```ruby
-p"backspace" if Input.press?(:VK_BACK)
+p "backspace" if Input.press?(:VK_BACK)
 ```
 
 모든 가상 키 코드 값은 164 행을 참고하세요.
@@ -125,4 +125,5 @@ DLL 소스 : [링크](https://github.com/biud436/RGSS3/tree/master/Input/src)
 단, 크레딧에 ```러닝은빛``` 또는 ```biud436```을 기입해야 합니다.
 
 # 참고
+
 Lectures on Game Programming - [링크](http://3dapi.com/blc/)
