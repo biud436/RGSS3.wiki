@@ -101,10 +101,34 @@ DLL : [RSEditHost.dll](https://github.com/biud436/RGSS3/raw/master/CommandPrompt
 
 스크립트 : <a href="https://github.com/biud436/RGSS3/raw/master/RS_Input.rb" target="_blank">RS_Input.rb</a>
 
+Windows에서 마우스의 Wheel 값을 가져 오려면, 창을 생성할 때 등록된 윈도우 프로시저 함수를 서브 클래싱하여 휠 값에 해당하는 메시지를 처리해서 가져와야 합니다. 이러한 작업을 별도의 DLL 없이도 수행할 수는 있으나 루비로 구현하면 심각한 속도 저하 문제가 있습니다. 따라서 마우스 휠 값은 별도의 DLL에서 처리합니다. 
+
 DLL (마우스 휠 사용) : <a href="https://github.com/biud436/RGSS3/raw/master/Input/RS-InputCore.dll" target="_blank">RS-
 InputCore.dll</a>
 
+인증 받지 않은 DLL 파일의 경우, 악성 코드로 오진하여 백신이 삭제하는 경우가 종종 있습니다. 인증서가 비싸기 대문에 별도로 인증서는 없습니다. 직접 빌드해서 사용하시려면 아래 링크에 있는 모든 파일을 받은 후, Visual Studio 2015 이상에서 RS-InputCore.sln 파일을 실행하여 Release 모드로 빌드를 해주시기 바랍니다. 
+
 DLL 소스 : [링크](https://github.com/biud436/RGSS3/tree/master/Input/src)
+
+마우스 휠 값 획득은 다음과 같이 C++로 작성된 코드이며 코드가 DLL로 빌드되고, 최종적으로 ```Input::RSGetWheelDelta.call```을 통해 가져오게 됩니다.
+
+```c++
+LRESULT CALLBACK SuperProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
+{
+	switch (uMsg)
+	{
+	case WM_LBUTTONDOWN:
+		SetFocus(g_hRGSSPlayer);
+		break;
+	case WM_MOUSEWHEEL:
+		g_nWheelDelta = (SHORT(HIWORD(wParam)) > 0) ? 1 : -1;
+		break;
+	}
+	return CallWindowProc(OldProc, hWnd, uMsg, wParam, lParam);
+}
+```
+
+마우스 휠을 사용하고 싶지 않은 경우에 대해서는 선택권이 없습니다. 휠 처리를 사용하고 싶지 않다면 별도로 스크립트를 수정하셔야 합니다. 
 
 # 버전 로그
 
