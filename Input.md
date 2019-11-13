@@ -83,6 +83,20 @@ TouchInput.release?(:RIGHT)
 TouchInput.release?(:MIDDLE)
 ```
 
+# 소소한 팁
+
+본 스크립트는 바닐라 상태의 RPG Maker VX Ace에서 사용하기 적합합니다. 하지만 본 스크립트는 Windows 플랫폼 용이기 때문에 윈도우즈에서만 돌아가며, ```Ruby/SDL``` 기반의 ```네코 플레이어```나 ```MKXP```에서 돌아가도록 설계되지 않았습니다. 또한 대부분의 입력 스크립트가 마우스 왼쪽 버튼을 클릭할 때 마치 결정키를 누른 것처럼 취급을 하는데요. 이 스크립트는 해당 스크립트들처럼 fake 키를 삽입하는 식으로 동작하지 않습니다. 
+
+마우스 입력과 키보드 입력은 정확히 구분되어야 합니다. 예를 들면, ```Window_Selectable```을 부모로 가지고 있지 않은 ```Window```에서는 마우스 왼쪽 버튼 클릭 여부를 검사하고자 할 땐 ```TouchInput.trigger?(:LEFT)```나 ```TouchInput.press?(:LEFT)``` 등의 메소드를 이용하여 직접 체크하여야 합니다. 
+
+또한 한글 입력의 경우, 이것은 한글 입력 스크립트가 아니기 떄문에 한글 입력 스크립트가 포함되어있지 않습니다. 한글 입력의 경우, 별도의 애드온을 필요로 합니다. 한글 입력의 경우, DLL을 통해 Windows가 조합해주는 한글 문자를 가져오는 방식을 사용합니다. 
+
+Github RAW : [RS_HangulNameInputProcessing.rb](https://github.com/biud436/RGSS3/raw/master/RS_HangulNameInputProcessing.rb)
+
+DLL : [RSEditHost.dll](https://github.com/biud436/RGSS3/raw/master/CommandPrompt/RSEditHost.dll)
+
+이렇게 구현한 이유는 영어, 중국어, 일본어, 아랍어 등 여러가지 언어를 입력할 수 있게 하기 위함이며 한글 조합의 경우 많은 케이스를 필요로 하며 꽤 복잡합니다. 개인적으로 구현해보기도 했지만 혹 놓쳐 버린 버그로 인해 실제 게임에선 사용하진 않으며 사용 시 품질 저하로 이어질 수 있기 때문입니다. 
+
 # 다운로드
 
 스크립트 : <a href="https://github.com/biud436/RGSS3/raw/master/RS_Input.rb" target="_blank">RS_Input.rb</a>
