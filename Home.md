@@ -3,7 +3,7 @@
 # Message System
 한글 메시지 시스템 다운로드 및 사용법을 보시려는 분들은 아래 페이지를 참고해주시기 바랍니다.
 
-[[한글 메시지 시스템 사용법 | Hangul Message System]]
+[[한글 메시지 시스템 사용법 | https://github.com/biud436/RGSS3/wiki/%ED%95%9C%EA%B8%80-%EB%A9%94%EC%8B%9C%EC%A7%80-%EC%8B%9C%EC%8A%A4%ED%85%9C-%5BVXA%5D]]
 
 ***
 
