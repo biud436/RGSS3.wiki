@@ -1,3 +1,7 @@
+# 다운로드
+
+XP (RGSS) : https://github.com/biud436/RGSS3/raw/master/XP/RS_HangulMessageSystemXP.rb
+
 # 소개
 RPG Maker XP가 출시된 지도 어느덧 16년이 지났습니다. 16년이면 RPG Maker XP가 나오던 시기에 태어난 아이가 고등학교 1학년이 되어있을 시간입니다. 따라서 개발 패러다임도 많이 바뀌었습니다. 이제는 PC 게임보다는 Mobile 게임 시대가 되었고 모바일에서는 보통 스크립트를 잘 활용할 수가 없습니다. 
 
