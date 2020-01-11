@@ -7,8 +7,6 @@
 
 VX Ace(RGSS3) : https://github.com/biud436/RGSS3/raw/master/RS_HangulMessageSystem.rb
 
-XP (RGSS) : https://github.com/biud436/RGSS3/raw/master/XP/RS_HangulMessageSystemXP.rb
-
 ## 주요 기능
 - [말풍선 모드](#말풍선)
 - [색상 변경](#색상-변경)
