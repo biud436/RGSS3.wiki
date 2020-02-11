@@ -15,7 +15,7 @@ VX Ace(RGSS3) : https://github.com/biud436/RGSS3/raw/master/RS_HangulMessageSyst
 - [큰 얼굴 이미지](#큰-얼굴-이미지--스탠딩-cg)
 - [5줄 이상의 멀티 라인 사용](#멀티-라인)
 - [텍스트 사운드](#텍스트-사운드)
-- [폰트 설정 및 유저 커스텀 폰트 설정](#폰트-설정)
+- [텍스트 애니메이션](#텍스트-애니메이션)
 - [노트 태그](#노트-태그)
 
 ## 사용법
@@ -344,7 +344,7 @@ RPG Maker는 문장의 표시 도중에 결정키나 취소키를 누르지 않�
 문장의 표시를 사용하기 전에 다음과 같이 스크립트를 호출하여 라인을 8줄로 설정합니다.
 
 ```rb
-RS::LIST["라인"] = 8
+RS::LIST[:LINE] = 8
 ```
 
 4줄짜리 문장의 표시 두개를 나란히 배치합니다.
@@ -368,7 +368,7 @@ RS::LIST["라인"] = 8
 설계상 다시 원래 라인으로 돌려놓지 않으면 문제가 생길 가능성이 있습니다. 
 
 ```rb
-RS::LIST["라인"] = 4
+RS::LIST[:LINE] = 4
 ```
 
 ### 텍스트 사운드
@@ -376,27 +376,27 @@ RS::LIST["라인"] = 4
 
 ```rb
   # 텍스트 사운드 설정
-  LIST["텍스트 사운드 사용"] = true
-  LIST["텍스트 사운드"] = ["Cursor1", "Cursor1"]
-  LIST["텍스트 사운드 볼륨"] = [70, 70]
-  LIST["텍스트 사운드 피치"] = [100, 90]
-  LIST["텍스트 사운드 주기"] = 3  
+  LIST[:USE_TEXTSOUND] = true
+  LIST[:TEXTSOUND_DB] = ["Cursor1", "Cursor1"]
+  LIST[:TEXTSOUND_VOL] = [70, 70]
+  LIST[:TEXTSOUND_PITCH] = [100, 90]
+  LIST[:TEXTSOUND_INTERVAL] = 3  
 ```
 
 텍스트 사운드는 기본적으로 같은 SE 파일 ```Cursor1```을 재생하도록 설정되어있는데요. 하지만 램덤한 재생도 가능합니다.
 
 ```rb
-  LIST["텍스트 사운드"] = ["Cursor1", "Cursor2", "Cursor3"]
-  LIST["텍스트 사운드 볼륨"] = [70, 70, 70]
-  LIST["텍스트 사운드 피치"] = [100, 100, 100]
+  LIST[:TEXTSOUND_DB] = ["Cursor1", "Cursor2", "Cursor3"]
+  LIST[:TEXTSOUND_VOL] = [70, 70, 70]
+  LIST[:TEXTSOUND_PITCH] = [100, 100, 100]
 ```
 
 또한 스크립트 명령어를 통해 텍스트 사운드를 중간에 다른 SE 파일로 바꿀 수도 있습니다.
 
 ```rb
-  LIST["텍스트 사운드"] = ["Other-Cursor1", "Other-Cursor1"]
-  LIST["텍스트 사운드 볼륨"] = [70, 70]
-  LIST["텍스트 사운드 피치"] = [100, 90]
+  LIST[:TEXTSOUND_DB] = ["Other-Cursor1", "Other-Cursor1"]
+  LIST[:TEXTSOUND_VOL] = [70, 70]
+  LIST[:TEXTSOUND_PITCH] = [100, 90]
 ```
 
 ### 폰트 설정
@@ -407,30 +407,37 @@ RS::LIST["라인"] = 4
   # Fonts 폴더에 해당 폰트 파일에 있어야 합니다.
   # 폰트 파일과 글꼴명은 다를 수 있습니다.
   # 여기에 적는 것은 해당 폰트의 실제 글꼴명입니다.
-  LIST["폰트명"] = Font.default_name
+  LIST[:FONT_NAME] = Font.default_name
   
   # 폰트 크기를 변경합니다. 예:) Font.default_size는 기본 폰트 사이즈입니다.
-  LIST["폰트크기"] = Font.default_size
+  LIST[:FONT_SIZE] = Font.default_size
 ```
 
-유저가 폰트를 INI 파일을 통해 바꿀 수 있게 하려면 다음과 같이 하세요. 먼저 폰트.ini 파일을 루트 폴더에 만듭니다.
+### 텍스트 애니메이션
 
-```ini
-[폰트]
-폰트명=궁서체
-폰트크기=24
-텍스트사운드=true
-```
-
-그 후, 한글 메시지 시스템 스크립트 밑에 새로운 스크립트를 추가하고, 다음과 같이 적습니다.
-
-```rb
-module RS
-    LIST["폰트명"] = INI.read_string('폰트', '폰트명', '폰트.ini')
-    LIST["폰트크기"] = INI.read_string('폰트', '폰트크기', '폰트.ini').to_i
-    LIST["텍스트 사운드 사용"] = INI.read_string('폰트', '텍스트사운드', '폰트.ini') == "true"
-end
-```
+텍스트 애니메이션 효과를 사용하려면 다음과 같은 텍스트 코드를 사용하십시오.
+\E[index]
+인덱스는 1부터 시작해야 합니다. 
+예를 들어, \E[1]은 'PingPong'을 의미하고 \TE<PingPong>와 같습니다.
+일부 텍스트 효과는 'RS_Input'이라는 추가 스크립트가 필요합니다.
+ 
+1. PingPong : 아래에서 위로 튕기듯 올라오는 효과.
+2. Slide : 글자가 미끄러지듯 천천히 등장.
+3. HighRotation : 글자가 어딘가에서 날라옵니다.
+4. NormalRotation : 글자가 어딘가에서 날라옵니다.
+5. RandomRotation : 글자가 어딘가에서 날라옵니다.
+6. Shock : 글자가 전기 충격을 준 것처럼 마구마구 흔들립니다.
+7. ZoomOut : 글자가 확대되면서 줄어듦.
+8. Marquee : 글자가 전광판처럼 왼쪽에서 오른쪽으로 이동합니다.
+9. Wave : 글자가 강하게 흔들립니다.
+10. Spread : 글자가 동서남북 4방향으로 이동합니다.
+11. MouseTracking (RS_Input 필요) : 마우스 포인터에서 글자가 생성되고, 대화창까지 이동.
+12. MousePointer (RS_Input 필요) : 글자가 대화창에서 생성된 후, 현재 마우스 포인터 쪽으로 이동.
+13. MouseOver  (RS_Input 필요) : 마우스가 글자 위에 있으면 글자의 색깔이 변합니다.
+14. Colorize : 글자가 마구 흔들리면서 글자의 색깔이 바뀝니다.
+15. OpacityWave : 투명도가 파도를 타듯 바뀜.
+16. TongTong : 파도를 타듯 위 아래로 공이 통통 튕기는 것처럼 흔들립니다.
+17. Spoiler (RS_Input 필요) : 글자를 감추는 효과입니다. 마우스를 가져다대면 글자가 표시됩니다.
 
 ### 노트 태그
 대화가 시작되기 전에 다음 노트 태그를 설정하면 메시지 설정을 바꿀 수 있습니다.
