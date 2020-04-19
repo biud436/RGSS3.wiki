@@ -191,6 +191,7 @@ RPG Maker XP 바닐라 모드에서는 텍스트가 대기 없이 한 번에 그
 ## 얼굴 이미지 표시
 
 ```\얼굴[번호]```는 ```Graphics/Faces/face_xxx.png``` 파일을 얼굴 이미지에 설정합니다.
+
 ```\F[번호]```는 ```Graphics/Faces/face_xxx.png``` 파일을 얼굴 이미지에 설정합니다.
 
 ## 숫자 값 표시 형태
